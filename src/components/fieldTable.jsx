@@ -58,7 +58,7 @@ export default function FieldTable({ fields = {}, paginatedData, searchResultFie
         required: true,
       },
       SimilarTo: {
-        description: "Always `false`",
+        description: "Whether the search is for similarity with another entity",
         type: "boolean",
         required: true,
       },

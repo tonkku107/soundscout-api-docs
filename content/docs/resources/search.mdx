@@ -253,6 +253,14 @@ Search with a written prompt.
       type: "boolean",
       default: "false",
     },
+    similarToId: {
+      description: "UUID of an entity to look for similarities with. Used when [Get Name Matches](#get-name-matches) returns a best match",
+      type: "string",
+    },
+    similarToType: {
+      description: "The type of the entity when `similarToId` is set (artist, release, track)",
+      type: "string",
+    },
   }}
 />
 
