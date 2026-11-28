@@ -6,6 +6,12 @@ title: Tracks
 
 <FieldTable
   fields={{
+    AllArtists: {
+      description:
+        "All the artists that created the track. Presumably including hidden artists but this field always seems to be `null`",
+      type: "???",
+      required: true,
+    },
     Artists: {
       description: "The artists that created the track",
       type: "array of [track artist](#track-artist-object) objects",
@@ -71,6 +77,7 @@ title: Tracks
     IsFavorite: {
       description: "Whether the track is in the user's favorites playlist",
       type: "boolean",
+      required: true,
     },
     LabelID: {
       description: "UUID of the label the track released on",
@@ -81,6 +88,7 @@ title: Tracks
       description: "The name of the label the track released on",
       type: "string",
       nullable: true,
+      required: true,
     },
     Lyrics: {
       description: "The lyrics of the track",
@@ -206,6 +214,13 @@ title: Tracks
       type: "string",
       required: true,
     },
+    ReleaseLabelTitle: {
+      description:
+        "The name of the label the release the track is tied to released on",
+      type: "string",
+      nullable: true,
+      required: true,
+    },
     ReleaseTags: {
       description: "Tags of the release the track is tied to",
       type: "array of strings",
@@ -242,8 +257,7 @@ title: Tracks
       nullable: true,
     },
     SkipAims: {
-      description:
-        "Presumably whether the track is excluded from automatic recommendations (like moods)",
+      description: "Skip generating audio feature and tag data",
       type: "boolean",
       required: true,
     },
@@ -355,15 +369,18 @@ title: Tracks
       "ID": "5d820fe1-23a0-47bd-82ae-6e89be0a583c",
       "Name": "ORACLE",
       "URL": "oracle",
-      "Role": "Primary"
+      "Role": "Primary",
+      "Hidden": false
     },
     {
       "ID": "40ce2675-7763-4f50-9f68-0bc62978f2b5",
       "Name": "Bertie Scott",
       "URL": "bertiescott",
-      "Role": "Primary"
+      "Role": "Primary",
+      "Hidden": false
     }
   ],
+  "AllArtists": null,
   "PreferredImageFileID": null,
   "Relevancy": null,
   "IsFavorite": false,
@@ -410,7 +427,8 @@ title: Tracks
   "ReleaseAlbumNotes": "",
   "ReleaseDescription": "",
   "ReleaseCopyrightPLine": "Monstercat",
-  "ReleaseLabelID": "dc854522-dd9e-4c06-8bf7-8ce5be043434"
+  "ReleaseLabelID": "dc854522-dd9e-4c06-8bf7-8ce5be043434",
+  "ReleaseLabelTitle": "Monstercat"
 }
 ```
 
@@ -418,6 +436,11 @@ title: Tracks
 
 <FieldTable
   fields={{
+    Hidden: {
+      description: "Whether the artist profile is hidden",
+      type: "boolean",
+      required: true,
+    },
     ID: {
       description: "UUID of the artist",
       type: "string",

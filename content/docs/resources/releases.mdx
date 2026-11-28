@@ -16,6 +16,13 @@ title: Releases
       type: "string",
       required: true,
     },
+    BrandTitle: {
+      description:
+        "The sub-brand of the label the release released on. May be the same as the label itself",
+      type: "string",
+      nullable: true,
+      required: true,
+    },
     CatalogID: {
       description: "Catalog ID of the release",
       type: "string",
@@ -83,6 +90,17 @@ title: Releases
       type: "string",
       required: true,
     },
+    LabelTitle: {
+      description: "The name of the label the release released on",
+      type: "string",
+      nullable: true,
+      required: true,
+    },
+    ManualFields: {
+      description: "Fields that have been set manually",
+      type: "???",
+      required: true,
+    },
     ReleaseDate: {
       description: "Date and time when the release released",
       type: "ISO8601 Timestamp",
@@ -131,6 +149,7 @@ title: Releases
   "ID": "4a94a5c2-0068-450a-ae65-5b67de703311",
   "AlbumNotes": "",
   "ArtistsTitle": "Sullivan King & Excision",
+  "BrandTitle": null,
   "CatalogID": "742779550262",
   "CopyrightPLine": "Monstercat",
   "CoverFileID": "5665b175-b5e5-40ee-976c-46a56b3779a2",
@@ -165,13 +184,15 @@ title: Releases
   ],
   "GRid": "A10443ZXA68GE0BQLM",
   "LabelID": "dc854522-dd9e-4c06-8bf7-8ce5be043434",
+  "LabelTitle": "",
   "ReleaseDate": "2023-11-13T08:00:00.63Z",
   "ReleaseDateTimezone": "America/Vancouver",
   "Tags": null,
   "Title": "Fall Apart",
   "Type": "Single",
   "Version": "GHENGAR Remix",
-  "UPC": "742779550262"
+  "UPC": "742779550262",
+  "ManualFields": null
 }
 ```
 
@@ -192,6 +213,11 @@ title: Releases
     DisplayName: {
       description: "Artist's name",
       type: "string",
+      required: true,
+    },
+    Hidden: {
+      description: "Whether the artist profile is hidden",
+      type: "boolean",
       required: true,
     },
     ReleaseID: {
@@ -216,7 +242,8 @@ title: Releases
   "ArtistID": "38e0eba5-f2de-4170-9873-12572db6a26d",
   "Role": "Primary",
   "ArtistNumber": 1,
-  "DisplayName": "Sullivan King"
+  "DisplayName": "Sullivan King",
+  "Hidden": false
 }
 ```
 
