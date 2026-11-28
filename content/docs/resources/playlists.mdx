@@ -33,6 +33,12 @@ title: Playlists
       type: "integer",
       required: true,
     },
+    HiddenSorts: {
+      description: "Sort positions that contain hidden tracks in the playlist",
+      type: "array of integers",
+      required: true,
+      nullable: true,
+    },
     ID: {
       description: "UUID of the playlist",
       type: "string",
@@ -99,9 +105,10 @@ title: Playlists
   "CallerRole": "",
   "IsFavorite": false,
   "IsTheme": false,
-  "FollowerCount": 5,
+  "FollowerCount": 7,
   "TrackCount": 31,
   "TotalDuration": 9657,
+  "HiddenSorts": [],
   "Owners": [
     {
       "PersonID": "a4cc4cd5-95b8-4244-bd20-d51743f2ca85",
