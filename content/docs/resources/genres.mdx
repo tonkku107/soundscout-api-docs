@@ -6,8 +6,62 @@ title: Genres
 
 <FieldTable
   fields={{
+    CreatedAt: {
+      description: "When the genre was created",
+      type: "ISO8601 Timestamp",
+      required: true,
+    },
     ID: {
       description: "The UUID of the genre",
+      type: "string",
+      required: true,
+    },
+    LiveRelease: {
+      description:
+        "Amount of releases that have already been released with this genre",
+      type: "[track count](#track-count-object) object",
+      required: true,
+    },
+    LiveTrack: {
+      description:
+        "Amount of tracks that have already been released with this genre",
+      type: "[track count](#track-count-object) object",
+      required: true,
+    },
+    MappedTo: {
+      description:
+        "UUID of the genre that this genre is grouped under. Seemingly always `null` because we only see the resulting combined genre",
+      type: "string",
+      required: true,
+      nullable: true,
+    },
+    MappedToTitle: {
+      description:
+        "Title of the genre that this genre is grouped under. Seemingly always `null` because we only see the resulting combined genre",
+      type: "string",
+      required: true,
+      nullable: true,
+    },
+    PreferredImageFileID: {
+      description: "UUID of the image file associated with the genre",
+      type: "string",
+      required: true,
+      nullable: true,
+    },
+    StagedRelease: {
+      description:
+        "Amount of releases that haven't been released yet with this genre. These will probably always be 0 to us",
+      type: "[track count](#track-count-object) object",
+      required: true,
+    },
+    StagedTrack: {
+      description:
+        "Amount of tracks that haven't been released yet with this genre. These will probably always be 0 to us",
+      type: "[track count](#track-count-object) object",
+      required: true,
+    },
+    Status: {
+      description: "Status of the genre",
       type: "string",
       required: true,
     },
@@ -16,42 +70,106 @@ title: Genres
       type: "string",
       required: true,
     },
-    Status: {
-      description: "Status of the genre",
-      type: "string",
-      required: true,
-    },
-    MappedTo: {
-      description: "The genre that this genre is grouped under. Seemingly always `null` because we only see the resulting combined genre",
-      type: "???",
-      required: true,
-      nullable: true,
-    },
-    TrackCount: {
-      description: "Amount of tracks that have this genre",
-      type: "integer",
-      required: true,
-    },
-    PreferredImageFileID: {
-      description: "UUID of the image file associated with the genre",
-      type: "string",
-      required: true,
-      nullable: true,
-    },
     TopReleases: {
-      description: "References to some of the most popular releases with this genre",
+      description:
+        "References to some of the most popular releases with this genre",
       type: "array of [top release](#top-release-object) objects",
       required: true,
       nullable: true,
     },
-    CreatedAt: {
-      description: "When the genre was created",
-      type: "ISO8601 Timestamp",
-      required: true,
-    },
     UpdatedAt: {
       description: "When the genre was last updated",
       type: "ISO8601 Timestamp",
+      required: true,
+    },
+  }}
+/>
+
+#### Example Genre Object [!toc]
+
+```json
+{
+  "ID": "fc2324c6-1b22-40d7-9cc8-8cb8cf7d4d5e",
+  "Title": "Dance",
+  "Status": "",
+  "MappedTo": null,
+  "MappedToTitle": null,
+  "LiveTrack": {
+    "Mapped": 10851,
+    "Direct": 0
+  },
+  "LiveRelease": {
+    "Mapped": 0,
+    "Direct": 0
+  },
+  "StagedTrack": {
+    "Mapped": 0,
+    "Direct": 0
+  },
+  "StagedRelease": {
+    "Mapped": 0,
+    "Direct": 0
+  },
+  "PreferredImageFileID": "1eb3a2d1-f8aa-40fe-b6f1-c9687bd35e24",
+  "TopReleases": [
+    {
+      "ID": "a0fd95e1-0229-4616-9a52-de7dd4a924c3",
+      "CoverFileID": "233a7f0d-26e6-4619-a2eb-1c89f1c7823c"
+    },
+    {
+      "ID": "cdff31f6-f6e6-4214-b411-27fb6623075e",
+      "CoverFileID": "9547ce48-5127-4330-800c-009d379ba857"
+    },
+    {
+      "ID": "29c96e24-215e-48f7-82e5-0b28c70d1c0c",
+      "CoverFileID": "5e2e3624-814c-4981-8853-2af276efbdd2"
+    },
+    {
+      "ID": "01a0f84e-d411-4226-bf0f-617f64735c10",
+      "CoverFileID": "681bf153-fb9c-420c-9992-d88280930503"
+    },
+    {
+      "ID": "0597fa5b-fca6-4c52-b15a-998a790c43c1",
+      "CoverFileID": "c60d48a5-7fa6-4aa9-8a2b-51a565415a7d"
+    },
+    {
+      "ID": "60e12759-df14-4afc-abf3-58036bd937b2",
+      "CoverFileID": "051fc0c8-b27b-4ddc-a67f-169b7b48dcea"
+    },
+    {
+      "ID": "872778f2-8d2b-4018-b9d4-e426fc21d2a0",
+      "CoverFileID": "cb7cb366-6aa3-4c87-87a2-8fe5bf9c5d89"
+    },
+    {
+      "ID": "7770e718-a79e-4be6-9b7d-ae6eeff7653f",
+      "CoverFileID": "55378a78-5e83-4a4b-be1c-06ad3202ce53"
+    },
+    {
+      "ID": "5d2d129a-b5ae-4b40-8cc9-3d5ad264c719",
+      "CoverFileID": "59c0f394-c77f-4779-983f-e8bdc81e40bd"
+    },
+    {
+      "ID": "eae44de8-b048-48cf-9a09-5269f161348e",
+      "CoverFileID": "77804f1b-df0c-4b93-a006-b8caf2c3d17e"
+    }
+  ],
+  "CreatedAt": "0001-01-01T00:00:00Z",
+  "UpdatedAt": "0001-01-01T00:00:00Z"
+}
+```
+
+### Track Count Object
+
+<FieldTable
+  fields={{
+    Mapped: {
+      description: "The amount of tracks mapped to this genre",
+      type: "integer",
+      required: true,
+    },
+    Direct: {
+      description: "The amount of tracks directly assigned to this genre",
+      type: "integer",
       required: true,
     },
   }}

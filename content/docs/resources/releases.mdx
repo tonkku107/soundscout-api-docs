@@ -11,6 +11,12 @@ title: Releases
       type: "string",
       required: true,
     },
+    Artists: {
+      description: "Artists of the release using the format from tracks",
+      type: "array of [track artist](./tracks#track-artist-object) objects",
+      required: true,
+      nullable: true,
+    },
     ArtistsTitle: {
       description: "Artists of the release combined into a displayable string",
       type: "string",
@@ -76,7 +82,7 @@ title: Releases
     },
     Genres: {
       description:
-        "The primary and secondary genres of the release as shown on the website represented as an array. Some genres have been combined together",
+        "The genres of the release as shown on the website represented as an array. Some genres have been combined together",
       type: "array of [genre](./genres#genre-object) objects",
       required: true,
     },
@@ -164,7 +170,23 @@ title: Releases
       "Title": "Dance",
       "Status": "",
       "MappedTo": null,
-      "TrackCount": 0,
+      "MappedToTitle": null,
+      "LiveTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "LiveRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
       "PreferredImageFileID": null,
       "TopReleases": null,
       "CreatedAt": "0001-01-01T00:00:00Z",
@@ -175,7 +197,23 @@ title: Releases
       "Title": "Electronic",
       "Status": "",
       "MappedTo": null,
-      "TrackCount": 0,
+      "MappedToTitle": null,
+      "LiveTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "LiveRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
       "PreferredImageFileID": null,
       "TopReleases": null,
       "CreatedAt": "0001-01-01T00:00:00Z",
@@ -192,7 +230,37 @@ title: Releases
   "Type": "Single",
   "Version": "GHENGAR Remix",
   "UPC": "742779550262",
-  "ManualFields": null
+  "ManualFields": null,
+  "Artists": [
+    {
+      "ID": "38e0eba5-f2de-4170-9873-12572db6a26d",
+      "Name": "Sullivan King",
+      "URL": "sullivanking",
+      "Role": "Primary",
+      "Hidden": false
+    },
+    {
+      "ID": "95a706ab-5304-4214-bb5c-b94e6457e6ce",
+      "Name": "Excision",
+      "URL": "excision",
+      "Role": "Primary",
+      "Hidden": false
+    },
+    {
+      "ID": "26b9fc6a-9988-4c23-aa2c-9b140269fcab",
+      "Name": "GHENGAR",
+      "URL": "ghengar",
+      "Role": "Remixer",
+      "Hidden": false
+    },
+    {
+      "ID": "4c0b5a0f-89cc-4dc9-b71f-f7658a06fe8f",
+      "Name": "Ghastly",
+      "URL": "ghastly",
+      "Role": "Remixer",
+      "Hidden": false
+    }
+  ]
 }
 ```
 
@@ -261,7 +329,7 @@ Get a release by ID. Returns a [release](#release-object) object.
       description:
         "Fields to include in the response. Excluded fields will still be present but use their default values",
       type: "array of strings",
-      default: `<details><summary>Best effort list of defaults</summary>["ArtistsTitle", "CatalogID", "CopyrightPLine", "CoverFileID", "FeaturedArtistsTitle", "GenreManual", "Genres", "GRid", "ID", "LabelID", "ReleaseDate", "ReleaseDateTimezone", "Title", "Type", "UPC", "Version"]</details>`,
+      default: `<details><summary>Best effort list of defaults</summary>["Artists", "ArtistsTitle", "BrandTitle", "CatalogID", "CopyrightPLine", "CoverFileID", "FeaturedArtistsTitle", "GenreManual", "Genres", "GRid", "ID", "LabelID", "ReleaseDate", "ReleaseDateTimezone", "Title", "Type", "UPC", "Version"]</details>`,
     },
   }}
 />
@@ -296,7 +364,7 @@ Browse and filter releases.
       description:
         "Fields to include in the response. Excluded fields will still be present but use their default values",
       type: "array of strings",
-      default: `<details><summary>Best effort list of defaults</summary>["ArtistsTitle", "CatalogID", "CopyrightPLine", "CoverFileID", "FeaturedArtistsTitle", "GenreManual", "Genres", "GRid", "ID", "LabelID", "ReleaseDate", "ReleaseDateTimezone", "Title", "Type", "UPC", "Version"]</details>`,
+      default: `<details><summary>Best effort list of defaults</summary>["Artists", "ArtistsTitle", "BrandTitle", "CatalogID", "CopyrightPLine", "CoverFileID", "FeaturedArtistsTitle", "GenreManual", "Genres", "GRid", "ID", "LabelID", "ReleaseDate", "ReleaseDateTimezone", "Title", "Type", "UPC", "Version"]</details>`,
     },
     creator_safe: {
       description: "Use copyright safe mode",
@@ -322,8 +390,12 @@ Browse and filter releases.
 ## Get Release Artists
 
 <Route method="GET">/release/[\{Release.ID}](#release-object)/artists</Route>
+<Callout type="warn" title="This endpoint is no longer used and might be removed in the future" />
 
 Get the artists of a release. Returns an array of [release artist](#release-artist-object) objects.
+
+Previously the release object had no `Artists` field and the artists had to be fetched separately via this endpoint.
+This field now exists, reusing the same object as the one used for tracks.
 
 ## Get Release Cover Art
 

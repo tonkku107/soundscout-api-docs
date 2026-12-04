@@ -310,7 +310,23 @@ title: Tracks
       "Title": "Dance",
       "Status": "",
       "MappedTo": null,
-      "TrackCount": 0,
+      "MappedToTitle": null,
+      "LiveTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "LiveRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
       "PreferredImageFileID": null,
       "TopReleases": null,
       "CreatedAt": "0001-01-01T00:00:00Z",
@@ -321,7 +337,23 @@ title: Tracks
       "Title": "Melodic House & Techno",
       "Status": "",
       "MappedTo": null,
-      "TrackCount": 0,
+      "MappedToTitle": null,
+      "LiveTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "LiveRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
       "PreferredImageFileID": null,
       "TopReleases": null,
       "CreatedAt": "0001-01-01T00:00:00Z",
@@ -401,7 +433,23 @@ title: Tracks
       "Title": "Dance",
       "Status": "",
       "MappedTo": null,
-      "TrackCount": 0,
+      "MappedToTitle": null,
+      "LiveTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "LiveRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
       "PreferredImageFileID": null,
       "TopReleases": null,
       "CreatedAt": "0001-01-01T00:00:00Z",
@@ -412,7 +460,23 @@ title: Tracks
       "Title": "Melodic House & Techno",
       "Status": "",
       "MappedTo": null,
-      "TrackCount": 0,
+      "MappedToTitle": null,
+      "LiveTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "LiveRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedTrack": {
+        "Mapped": 0,
+        "Direct": 0
+      },
+      "StagedRelease": {
+        "Mapped": 0,
+        "Direct": 0
+      },
       "PreferredImageFileID": null,
       "TopReleases": null,
       "CreatedAt": "0001-01-01T00:00:00Z",
@@ -674,7 +738,7 @@ Get a track by ID. Returns a [track](#track-object) object.
       description:
         "Fields to include in the response. Excluded fields will still be present but use their default values",
       type: "array of strings",
-      default: `<details><summary>Best effort list of defaults</summary>["ArtistsTitle", "BPM", "BrandTitle", "Duration", "Genres", "ISRC", "IsCreatorFriendly", "IsExplicit", "IsFavorite", "LabelID", "Lyrics", "LyricsLanguage", "NoContentID", "PerformanceType", "PreferredImageFileID", "PublicBPM", "PublicDuration", "ReleaseArtistsTitle", "RelaseCatalogID", "ReleaseCopyrightPLine", "ReleaseCoverFileID", "ReleaseDate", "ReleaseDateTimezone", "ReleaseFeaturedArtistsTitle", "ReleaseGenres", "ReleaseGRid", "ReleaseID", "ReleaseLabelID", "ReleaseTags", "ReleaseTitle", "ReleaseType", "ReleaseUPC", "ReleaseVersion", "SkipAims", "Tags", "Title", "TrackID", "TrackNumber", "Version"]</details>`,
+      default: `<details><summary>Best effort list of defaults</summary>["Artists", "ArtistsTitle", "BPM", "BrandTitle", "Duration", "Genres", "ISRC", "IsCreatorFriendly", "IsExplicit", "IsFavorite", "LabelID", "Lyrics", "LyricsLanguage", "NoContentID", "PerformanceType", "PreferredImageFileID", "PublicBPM", "PublicDuration", "ReleaseArtistsTitle", "RelaseCatalogID", "ReleaseCopyrightPLine", "ReleaseCoverFileID", "ReleaseDate", "ReleaseDateTimezone", "ReleaseFeaturedArtistsTitle", "ReleaseGenres", "ReleaseGRid", "ReleaseID", "ReleaseLabelID", "ReleaseTags", "ReleaseTitle", "ReleaseType", "ReleaseUPC", "ReleaseVersion", "SkipAims", "Tags", "Title", "TrackID", "TrackNumber", "Version"]</details>`,
     },
   }}
 />
@@ -709,7 +773,7 @@ Browse and filter tracks.
       description:
         "Fields to include in the response. Excluded fields will still be present but use their default values",
       type: "array of strings",
-      default: `<details><summary>Best effort list of defaults</summary>["ArtistsTitle", "BPM", "BrandTitle", "Duration", "Genres", "ISRC", "IsCreatorFriendly", "IsExplicit", "IsFavorite", "LabelID", "Lyrics", "LyricsLanguage", "NoContentID", "PerformanceType", "PreferredImageFileID", "PublicBPM", "PublicDuration", "ReleaseArtistsTitle", "RelaseCatalogID", "ReleaseCopyrightPLine", "ReleaseCoverFileID", "ReleaseDate", "ReleaseDateTimezone", "ReleaseFeaturedArtistsTitle", "ReleaseGenres", "ReleaseGRid", "ReleaseID", "ReleaseLabelID", "ReleaseTags", "ReleaseTitle", "ReleaseType", "ReleaseUPC", "ReleaseVersion", "SkipAims", "Tags", "Title", "TrackID", "TrackNumber", "Version"]</details>`,
+      default: `<details><summary>Best effort list of defaults</summary>["Artists", "ArtistsTitle", "BPM", "BrandTitle", "Duration", "Genres", "ISRC", "IsCreatorFriendly", "IsExplicit", "IsFavorite", "LabelID", "Lyrics", "LyricsLanguage", "NoContentID", "PerformanceType", "PreferredImageFileID", "PublicBPM", "PublicDuration", "ReleaseArtistsTitle", "RelaseCatalogID", "ReleaseCopyrightPLine", "ReleaseCoverFileID", "ReleaseDate", "ReleaseDateTimezone", "ReleaseFeaturedArtistsTitle", "ReleaseGenres", "ReleaseGRid", "ReleaseID", "ReleaseLabelID", "ReleaseTags", "ReleaseTitle", "ReleaseType", "ReleaseUPC", "ReleaseVersion", "SkipAims", "Tags", "Title", "TrackID", "TrackNumber", "Version"]</details>`,
     },
     creator_safe: {
       description: "Use copyright safe mode",
